@@ -1,7 +1,6 @@
 #include "LinkedList.h"
 #include <iostream>
 using namespace std;
-
 LinkedList::LinkedList() : head(nullptr) {}
 
 LinkedList::~LinkedList() {
@@ -19,7 +18,6 @@ void LinkedList::pushBack(int value) {
     Node* cur = head;
     while (cur->next) cur = cur->next;
     cur->next = node;
-    node->prev = cur;
 }
 
 void LinkedList::print() const {
@@ -27,7 +25,7 @@ void LinkedList::print() const {
     if (!cur) { cout << "(empty)\n"; return; }
     while (cur) {
         cout << cur->data;
-        if (cur->next) cout << " <-> ";
+        if (cur->next) cout << " -> ";
         cur = cur->next;
     }
     cout << "\n";

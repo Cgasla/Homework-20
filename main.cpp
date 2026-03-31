@@ -1,35 +1,40 @@
 #include "LinkedList.h"
+#include "SwapOps.h"
 #include <iostream>
 using namespace std;
+
 int main() {
-    LinkedList list;
+    LinkedList list1;
+    for (int i = 1; i <= 5; i++) list1.pushBack(i);
 
-    list.pushBack(1);
-    list.pushBack(2);
-    list.pushBack(4);
-    list.pushBack(5);
+    cout << "=== Neighbor exchange ===\n";
+    cout << "Before:    "; list1.print();
 
-    cout << "Initial list:\n";
-    list.print();
-    cout << "Size: " << list.size() << "\n";
+    Node* node = list1.findByValue(2);
+    list1.head = swapWithNext(list1.head, node);
 
-    Node* before = list.findByValue(4);
-    list.insertBefore(before, 3);
-    cout << "\nAfter inserting 3 before the node 4:\n";
-    list.print();
-    cout << "Size: " << list.size() << "\n";
+    cout << "After (swap 2<->3): "; list1.print();
 
-    Node* head = list.findByValue(1);
-    list.insertBefore(head, 0);
-    cout << "\nAfter inserting 0 before the head:\n";
-    list.print();
-    cout << "Size: " << list.size() << "\n";
+    node = list1.findByValue(1);
+    list1.head = swapWithNext(list1.head, node);
 
-    cout << "\nDeleting a list...\n";
-    list.clear();
-    cout << "List after clear(): ";
-    list.print();
-    cout << "Size: " << list.size() << "\n";
+    cout << "After (swap heads): "; list1.print();
+
+    LinkedList list2;
+    for (int i = 1; i <= 6; i++) list2.pushBack(i);
+
+    cout << "\n=== Exchange of arbitrary ===\n";
+    cout << "Before:    "; list2.print();
+
+    Node* n1 = list2.findByValue(1);
+    Node* n5 = list2.findByValue(5);
+    list2.head = swapNodes(list2.head, n1, n5);
+    cout << "After (swap 1<->5): "; list2.print();
+
+    Node* n2 = list2.findByValue(2);
+    Node* n3 = list2.findByValue(3);
+    list2.head = swapNodes(list2.head, n2, n3);
+    cout << "After (swap 2<->3): "; list2.print();
 
     return 0;
 }

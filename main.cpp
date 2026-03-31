@@ -1,36 +1,26 @@
-#include "Stack.h"
-#include "Queue.h"
+#include "LinkedList.h"
 #include <iostream>
 using namespace std;
 
-void demoStack() {
-    cout << "=== STACK (LIFO) ===\n";
-    Stack s;
-    s.push(1);
-    s.push(2);
-    s.push(3);
-    s.pop();
-    s.push(4);
-    s.pop();
-    int last = s.pop();
-    cout << "Останнє знято: " << last << "\n\n";
-}
-
-void demoQueue() {
-    cout << "=== QUEUE (FIFO) ===\n";
-    Queue q;
-    q.enqueue(1);
-    q.enqueue(2);
-    q.enqueue(3);
-    q.dequeue();
-    q.enqueue(4);
-    q.dequeue();
-    int last = q.dequeue();
-    cout << "Останнє знято: " << last << "\n";
-}
-
 int main() {
-    demoStack();
-    demoQueue();
+    LinkedList list;
+    list.pushBack(1);
+    list.pushBack(2);
+    list.pushBack(3);
+    list.pushBack(5);
+
+    cout << "Initial list:\n";
+    list.print();
+
+    Node* after = list.findByValue(3);
+    list.insertAfter(after, 4);
+    cout << "\nAfter insert 4 after node 3:\n";
+    list.print();
+
+    Node* before = list.findByValue(2);
+    list.removeAfter(before);
+    cout << "\nAfter removing the node after node 2:\n";
+    list.print();
+
     return 0;
 }

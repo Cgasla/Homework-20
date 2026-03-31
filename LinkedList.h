@@ -10,9 +10,9 @@ public:
     ~LinkedList();
 
     void pushBack(int value);
-    void insertAfter(Node* after, int value);
-    void removeAfter(Node* after);
-    Node* getHead() const;
+    void insertBefore(Node* before, int value);
+    int size() const;
+    void clear();
     Node* findByValue(int value);
     void print() const;
 };

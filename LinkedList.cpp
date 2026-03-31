@@ -2,16 +2,10 @@
 #include <iostream>
 #include <stdexcept>
 using namespace std;
-
 LinkedList::LinkedList() : head(nullptr) {}
 
 LinkedList::~LinkedList() {
-    Node* cur = head;
-    while (cur) {
-        Node* tmp = cur->next;
-        delete cur;
-        cur = tmp;
-    }
+    clear();
 }
 
 void LinkedList::pushBack(int value) {
@@ -20,25 +14,45 @@ void LinkedList::pushBack(int value) {
     Node* cur = head;
     while (cur->next) cur = cur->next;
     cur->next = node;
+    node->prev = cur;
 }
 
-void LinkedList::insertAfter(Node* after, int value) {
-    if (!after) throw invalid_argument("after == nullptr");
+// Вставка перед вузлом before
+void LinkedList::insertBefore(Node* before, int value) {
+    if (!before) throw invalid_argument("before == nullptr");
+
     Node* node = new Node(value);
-    node->next = after->next;
-    after->next = node;
+
+    node->next = before;
+    node->prev = before->prev;
+
+    if (before->prev != nullptr)
+        before->prev->next = node;
+    else
+        head = node;
+
+    before->prev = node;
 }
 
-// Вилучення вузла після after
-void LinkedList::removeAfter(Node* after) {
-    if (!after) throw invalid_argument("after == nullptr");
-    if (!after->next) throw runtime_error("There is no node after after");
-    Node* tmp = after->next;
-    after->next = tmp->next;
-    delete tmp;
+int LinkedList::size() const {
+    int count = 0;
+    Node* cur = head;
+    while (cur) {
+        count++;
+        cur = cur->next;
+    }
+    return count;
 }
 
-Node* LinkedList::getHead() const { return head; }
+void LinkedList::clear() {
+    Node* cur = head;
+    while (cur) {
+        Node* tmp = cur->next;
+        delete cur;
+        cur = tmp;
+    }
+    head = nullptr;
+}
 
 Node* LinkedList::findByValue(int value) {
     Node* cur = head;
@@ -50,10 +64,11 @@ Node* LinkedList::findByValue(int value) {
 }
 
 void LinkedList::print() const {
+    if (!head) {cout << "(empty)\n"; return; }
     Node* cur = head;
     while (cur) {
-        std::cout << cur->data;
-        if (cur->next) cout << " -> ";
+        cout << cur->data;
+        if (cur->next) cout << " <-> ";
         cur = cur->next;
     }
     cout << "\n";

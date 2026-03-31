@@ -6,7 +6,6 @@ public:
     Node* head;
 
     LinkedList();
-    explicit LinkedList(Node* existingHead);
     ~LinkedList();
 
     void pushBack(int value);

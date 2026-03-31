@@ -1,40 +1,35 @@
 #include "LinkedList.h"
-#include "SwapOps.h"
+#include "CopyList.h"
 #include <iostream>
 using namespace std;
 
 int main() {
-    LinkedList list1;
-    for (int i = 1; i <= 5; i++) list1.pushBack(i);
+    LinkedList original;
+    for (int i = 1; i <= 6; i++) original.pushBack(i);
 
-    cout << "=== Neighbor exchange ===\n";
-    cout << "Before:    "; list1.print();
+    cout << "Original:  "; original.print();
 
-    Node* node = list1.findByValue(2);
-    list1.head = swapWithNext(list1.head, node);
+    Node* copiedHead = copyList(original.head);
+    LinkedList copy(copiedHead);
 
-    cout << "After (swap 2<->3): "; list1.print();
+    cout << "Copy:     "; copy.print();
 
-    node = list1.findByValue(1);
-    list1.head = swapWithNext(list1.head, node);
+    // Перевірка незалежності — змінюємо оригінал
+    original.head->data = 999;
+    cout << "\nAfter changing the original (head = 999):\n";
+    cout << "Original:  "; original.print();
+    cout << "Copy:     "; copy.print();
 
-    cout << "After (swap heads): "; list1.print();
-
-    LinkedList list2;
-    for (int i = 1; i <= 6; i++) list2.pushBack(i);
-
-    cout << "\n=== Exchange of arbitrary ===\n";
-    cout << "Before:    "; list2.print();
-
-    Node* n1 = list2.findByValue(1);
-    Node* n5 = list2.findByValue(5);
-    list2.head = swapNodes(list2.head, n1, n5);
-    cout << "After (swap 1<->5): "; list2.print();
-
-    Node* n2 = list2.findByValue(2);
-    Node* n3 = list2.findByValue(3);
-    list2.head = swapNodes(list2.head, n2, n3);
-    cout << "After (swap 2<->3): "; list2.print();
+    cout << "\nChecking the prev in the copy (from the tail):\n";
+    Node* cur = copy.head;
+    while (cur->next) cur = cur->next;
+    while (cur) {
+        cout << cur->data;
+        if (cur->prev) cout << " <-> ";
+        cur = cur->prev;
+    }
+    cout << "\n";
 
     return 0;
 }
+

@@ -6,9 +6,9 @@ public:
     Node* head;
 
     LinkedList();
+    explicit LinkedList(Node* existingHead);
     ~LinkedList();
 
     void pushBack(int value);
-    Node* findByValue(int value);
     void print() const;
 };

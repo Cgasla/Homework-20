@@ -4,6 +4,8 @@ using namespace std;
 
 LinkedList::LinkedList() : head(nullptr) {}
 
+LinkedList::LinkedList(Node* existingHead) : head(existingHead) {}
+
 LinkedList::~LinkedList() {
     Node* cur = head;
     while (cur) {
@@ -20,15 +22,6 @@ void LinkedList::pushBack(int value) {
     while (cur->next) cur = cur->next;
     cur->next = node;
     node->prev = cur;
-}
-
-Node* LinkedList::findByValue(int value) {
-    Node* cur = head;
-    while (cur) {
-        if (cur->data == value) return cur;
-        cur = cur->next;
-    }
-    return nullptr;
 }
 
 void LinkedList::print() const {

@@ -4,5 +4,8 @@ project(untitled9)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(untitled9 main.cpp
-        LinkedList.cpp
-        LinkedList.h)
+        Stack.cpp
+        Stack.h
+        Queue.cpp
+        Queue.h
+)

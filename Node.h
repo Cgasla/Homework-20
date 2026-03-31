@@ -3,7 +3,5 @@
 struct Node {
     int data;
     Node* next;
-    Node* prev;
-
-    Node(int value);
+    Node(int value) : data(value), next(nullptr) {}
 };
